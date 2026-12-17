@@ -10,7 +10,7 @@ import ProductModal from './components/ProductModal.jsx'
 const PAGE = 48
 const FIRST_IDS = ['cgt-arina', 'cgt-vega', 'cgt-cub', 'rs-081-1', 'rs-092-1'] // Arina, Vega, Cub, Bordo Europa, Bourgundy Classic — shown first
 const firstRank = p => { const i = FIRST_IDS.indexOf(p.id); return i < 0 ? 999 : i }
-const CAT_ORDER = ['spirits', 'vodka', 'wine', 'champagne', 'cognac', 'beer', 'soft', 'water', 'milk', 'oil', 'jars', 'pharma', 'closures']
+const CAT_ORDER = ['spirits', 'vodka', 'wine', 'champagne', 'cognac', 'beer', 'soft', 'water', 'milk', 'oil', 'jars', 'pharma', 'flacons', 'closures']
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -21,7 +21,16 @@ export default function App() {
   const [vol, setVol] = useState('all')
   const [sort, setSort] = useState('cat')
   const [limit, setLimit] = useState(PAGE)
-  const [active, setActive] = useState(null)
+  const [active, setActive] = useState(() => {
+    try { const id = new URLSearchParams(location.search).get('p'); return products.find(p => p.id === id) || null } catch { return null }
+  })
+  useEffect(() => {
+    try {
+      const u = new URL(location.href)
+      if (active) u.searchParams.set('p', active.id); else u.searchParams.delete('p')
+      history.replaceState(null, '', u)
+    } catch {}
+  }, [active])
   const t = T[lang]
   const chipsRef = useRef(null)
   const [more, setMore] = useState(true)
@@ -52,7 +61,7 @@ export default function App() {
       if (cat !== 'all' && p.cat !== cat) return false
       if (vol !== 'all' && !p.variants.some(v => String(v.ml) === vol)) return false
       if (needle) {
-        const hay = `${tx(p.name, lang)} ${p.code || ''} ${t.cat[p.cat]} ${p.variants.map(v => v.ml).join(' ')}`.toLowerCase()
+        const hay = `${tx(p.name, lang)} ${p.code || ''} ${p.ref || ''} ${t.cat[p.cat]} ${p.variants.map(v => v.ml).join(' ')}`.toLowerCase()
         if (!hay.includes(needle)) return false
       }
       return true

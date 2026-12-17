@@ -123,3 +123,20 @@ input[type=search]::-webkit-search-cancel-button{display:none}
  .chips-next{display:flex;position:absolute;right:0;top:0;height:calc(100% - 6px);width:56px;align-items:center;justify-content:flex-end;padding:0 12px 0 0;border:0;color:var(--blue);background:linear-gradient(90deg,rgba(245,249,252,0),var(--bg) 62%);animation:nudge 1.6s ease-in-out infinite}
  @keyframes nudge{50%{padding-right:6px}}
 }
+
+/* per-volume gallery in product modal */
+.modal-img{flex-direction:column}
+.mainpic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.thumbs button{width:56px;height:56px;padding:3px;border:2px solid transparent;border-radius:8px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.thumbs button.on{border-color:var(--blue)}
+.modal-img .thumbs img{max-width:100%;max-height:100%;mix-blend-mode:multiply}
+.spec tr.pick{cursor:pointer}
+.spec tr.pick:hover td{background:#f3f8fc}
+.spec tr.sel td{background:#e6f0f9}
+@media(max-width:760px){.modal-img{height:auto!important}.mainpic{height:220px}.thumbs button{width:46px;height:46px}}
+
+/* WhatsApp quote button */
+.btn.wa{display:inline-flex;align-items:center;gap:10px;background:#1fa855}
+.btn.wa:hover{background:#178a45}
+@media(max-width:760px){.btn.wa{display:flex;justify-content:center;width:100%}}

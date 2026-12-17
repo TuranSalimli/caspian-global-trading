@@ -3,3 +3,6 @@ dist
 .vercel
 .env
 *.log
+suppliers.private.md
+scripts/k7-images.mjs
+scripts/k7-source.private.txt
