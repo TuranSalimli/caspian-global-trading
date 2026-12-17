@@ -20,7 +20,7 @@ export default function ProductCard({ p, t, lang, onOpen }) {
         <h3>{tx(p.name, lang)}</h3>
         <div className="vols">{vols.map(v => <span key={v}>{v} {t.ml}</span>)}</div>
         {p.desc && <p className="desc">{tx(p.desc, lang)}</p>}
-        {p.code && <span className="code">№ {p.code}</span>}
+        {p.ref && <span className="code">№ {p.ref}</span>}
       </div>
     </button>
   )
